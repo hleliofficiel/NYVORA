@@ -1,0 +1,1 @@
+# NYVORA plugins package

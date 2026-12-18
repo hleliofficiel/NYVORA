@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run Python in this checkout's environment: `scripts/nyvora-python ARGS...`.
+#
+# A GitHub Actions job runs the interpreter setup-pm exported as NYVORA_PYTHON,
+# so a recipe never re-runs setup on a runner. Anywhere else NYVORA_PYTHON may
+# be inherited from a wrapped `nyvora` (a release venv without the dev tools),
+# so scripts/run-in-nyvora-env applies (and if stale, syncs) the environment
+# `source ./activate` gives a shell.
+set -euo pipefail
+
+if [ "${GITHUB_ACTIONS:-}" = true ] && [ -z "${__NYVORA_ACTIVATED:-}" ] && [ -n "${NYVORA_PYTHON:-}" ] \
+    && [ -x "$NYVORA_PYTHON" ]; then
+    exec "$NYVORA_PYTHON" "$@"
+fi
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/run-in-nyvora-env" python "$@"

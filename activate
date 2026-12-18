@@ -1,0 +1,181 @@
+#!/usr/bin/env bash
+# ============================================================================
+# venv-style activation of the NYVORA dev environment for an interactive shell.
+#
+#   source ./activate       (bash / zsh, repo root)
+#   source ./activate.fish  (fish)
+#   .\activate.ps1          (PowerShell)
+#
+# Applies the composed pm env (PATH + tool vars) to the CURRENT shell, with
+# save/restore: `deactivate` undoes exactly what activation changed.
+#
+# `nyvora` becomes a shell function for this checkout. It runs only while the
+# shell is inside this worktree and refuses outside it, so a sibling worktree
+# keeps its own command. A prompt prefix names the worktree.
+#
+# Scripts and other processes do not source this: they run under
+# `scripts/run-in-nyvora-env`. Both build on scripts/_activation.sh.
+#
+# Sync through setup before selecting the environment. PM owns freshness;
+# activation does not maintain a second dependency stamp. It trusts the
+# recorded tool digest instead of re-hashing every entry. `nyvora pm
+# install` and `nyvora update` keep that check.
+# ============================================================================
+_NYVORA_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Options: `--test-extras a,b` selects the test environment's runtime extras
+# (default: [all]); `--` ends options.
+# A bare `source ./activate` inherits the caller's positional parameters.
+# Ignore unrelated words so scripts with their own arguments can source it.
+_nyvora_test_env="--test-environment"
+_nyvora_expect_extras=""
+for _nyvora_arg in "$@"; do
+    if [ -n "$_nyvora_expect_extras" ]; then
+        _nyvora_test_env="--test-environment=$_nyvora_arg"
+        _nyvora_expect_extras=""
+        continue
+    fi
+    case "$_nyvora_arg" in
+        --) break ;;
+        --test-extras) _nyvora_expect_extras=1 ;;
+        --test-extras=*) _nyvora_test_env="--test-environment=${_nyvora_arg#--test-extras=}" ;;
+        *) : ;;
+    esac
+done
+if [ -n "$_nyvora_expect_extras" ]; then
+    printf '%s\n' 'activate: --test-extras needs a comma-separated list' >&2
+    unset _nyvora_arg _nyvora_test_env _nyvora_expect_extras
+    return 2 2>/dev/null || exit 2
+fi
+unset _nyvora_arg _nyvora_expect_extras
+
+# shellcheck source=scripts/_activation.sh
+. "$_NYVORA_REPO/scripts/_activation.sh"
+
+if ! nyvora_sync "$_NYVORA_REPO" "$_nyvora_test_env"; then
+    printf '%s\n' 'activate: setup failed; shell environment unchanged' >&2
+    unset _nyvora_test_env
+    return 1 2>/dev/null || exit 1
+fi
+unset _nyvora_test_env
+
+# Guard against double-sourcing: venv activate precedent (re-activating is a
+# no-op re-save; we keep it idempotent by deactivating first). Key on the
+# function, not the sentinel: child shells inherit __NYVORA_ACTIVATED from an
+# activated parent but never the function, and there is nothing to undo there.
+if [ "$(type -t deactivate 2>/dev/null)" = "function" ]; then
+    deactivate
+fi
+
+_nyvora_script="$(nyvora_compose_env "$_NYVORA_REPO" sh)" || {
+    echo "activate: could not compose the environment (see above)" >&2
+    unset _nyvora_script
+    return 1 2>/dev/null || exit 1
+}
+_nyvora_keys="$(printf '%s\n' "$_nyvora_script" | sed -n 's/^export \([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' | tr '\n' ' ')"
+
+# --- snapshot what we are about to change (deactivate restores this) ---
+# __NYVORA_ACTIVATED is part of the composed env below (it carries the
+# installed-state path this environment was built from), so it is snapshotted
+# and exported with every other key — no separate assignment here.
+__NYVORA_SAVED_PATH="$PATH"
+for _nyvora_k in $_nyvora_keys; do
+    eval "__NYVORA_SAVED_$_nyvora_k=\"\${$_nyvora_k+set}\""
+    eval "__NYVORA_PRIOR_$_nyvora_k=\${$_nyvora_k-__NYVORA_UNSET__}"
+done
+nyvora_apply_env "$_nyvora_script"
+
+# This checkout, not whichever `nyvora` PATH finds. A function beats PATH, an
+# alias, and a hashed command, including the MSIX execution alias.
+__NYVORA_WORKTREE="$_NYVORA_REPO"
+# The branch names the worktree. A checkout cannot share a branch with another.
+__NYVORA_WORKTREE_NAME="$(git -C "$_NYVORA_REPO" rev-parse --abbrev-ref HEAD 2>/dev/null || :)"
+if [ -z "$__NYVORA_WORKTREE_NAME" ] || [ "$__NYVORA_WORKTREE_NAME" = HEAD ]; then
+    __NYVORA_WORKTREE_NAME="$(basename "$_NYVORA_REPO")"
+fi
+__NYVORA_SAVED_PS1="${PS1-__NYVORA_UNSET__}"
+__NYVORA_SAVED_PROMPT_COMMAND="${PROMPT_COMMAND-__NYVORA_UNSET__}"
+
+_nyvora_worktree_here() {
+    _nyvora_top="$(git rev-parse --show-toplevel 2>/dev/null)" || return 1
+    [ "$(cd "$_nyvora_top" && pwd -P)" = "$(cd "$__NYVORA_WORKTREE" && pwd -P)" ]
+}
+
+nyvora() {
+    _nyvora_worktree_here || {
+        printf '%s\n' "nyvora: $(pwd) is outside $__NYVORA_WORKTREE; refusing (the installed command is hidden while this checkout is active)" >&2
+        return 1
+    }
+    (
+        cd "$__NYVORA_WORKTREE" || exit 1
+        if [ -n "${PYTHON-}" ]; then
+            exec "$PYTHON" nyvora "$@"
+        elif [ -x .venv/Scripts/python.exe ]; then
+            exec .venv/Scripts/python.exe nyvora "$@"
+        elif [ -x .venv/bin/python ]; then
+            exec .venv/bin/python nyvora "$@"
+        elif [ -x venv/Scripts/python.exe ]; then
+            exec venv/Scripts/python.exe nyvora "$@"
+        elif [ -x venv/bin/python ]; then
+            exec venv/bin/python nyvora "$@"
+        else
+            exec python nyvora "$@"
+        fi
+    )
+}
+
+_nyvora_prompt() {
+    if [ "$__NYVORA_SAVED_PS1" = "__NYVORA_UNSET__" ]; then
+        _nyvora_base_ps1=""
+    else
+        _nyvora_base_ps1="$__NYVORA_SAVED_PS1"
+    fi
+    if _nyvora_worktree_here; then
+        PS1="($__NYVORA_WORKTREE_NAME) $_nyvora_base_ps1"
+    else
+        PS1="$_nyvora_base_ps1"
+    fi
+}
+
+if [ -n "${PROMPT_COMMAND-}" ]; then
+    PROMPT_COMMAND="_nyvora_prompt; ${PROMPT_COMMAND}"
+else
+    PROMPT_COMMAND=_nyvora_prompt
+fi
+_nyvora_prompt
+
+deactivate() {
+    export PATH="$__NYVORA_SAVED_PATH"
+    for _nyvora_k in $__NYVORA_KEY_LIST; do
+        eval "_nyvora_was=\"\$__NYVORA_SAVED_$_nyvora_k\""
+        eval "_nyvora_old=\"\$__NYVORA_PRIOR_$_nyvora_k\""
+        if [ "$_nyvora_was" != "set" ]; then
+            unset "$_nyvora_k"
+        else
+            export "$_nyvora_k=$_nyvora_old"
+        fi
+        unset "__NYVORA_SAVED_$_nyvora_k" "__NYVORA_PRIOR_$_nyvora_k"
+    done
+    if [ "$__NYVORA_SAVED_PS1" = "__NYVORA_UNSET__" ]; then
+        unset PS1
+    else
+        PS1="$__NYVORA_SAVED_PS1"
+    fi
+    if [ "$__NYVORA_SAVED_PROMPT_COMMAND" = "__NYVORA_UNSET__" ]; then
+        unset PROMPT_COMMAND
+    else
+        PROMPT_COMMAND="$__NYVORA_SAVED_PROMPT_COMMAND"
+    fi
+    unset __NYVORA_SAVED_PATH __NYVORA_KEY_LIST __NYVORA_ACTIVATED \
+          __NYVORA_WORKTREE __NYVORA_WORKTREE_NAME \
+          __NYVORA_SAVED_PS1 __NYVORA_SAVED_PROMPT_COMMAND
+    unset -f deactivate nyvora _nyvora_worktree_here _nyvora_prompt
+    unset _nyvora_k _nyvora_was _nyvora_old _nyvora_top
+}
+
+# remember the key list for deactivate (kept out of the loop vars above)
+__NYVORA_KEY_LIST="$_nyvora_keys"
+
+# The composition library is not part of the user's shell.
+unset -f nyvora_sync nyvora.bootstrap_python nyvora_compose_env nyvora_apply_env \
+         nyvora_activation_current nyvora_ensure_env
+unset _NYVORA_REPO _nyvora_script _nyvora_keys _nyvora_k _nyvora_top

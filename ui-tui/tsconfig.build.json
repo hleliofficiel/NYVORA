@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@nyvora/ink": ["src/types/nyvora-ink.d.ts"]
+    }
+  }
+}

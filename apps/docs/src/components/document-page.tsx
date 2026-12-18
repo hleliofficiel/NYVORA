@@ -1,0 +1,35 @@
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { DocsPage, DocsBody, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { source } from '@/lib/source';
+import type { Locale } from '@/lib/urls';
+import { documentPageMetadata } from '@/lib/document-metadata';
+import { getMDXComponents } from '@/mdx-components';
+
+export function documentParams(locale: Locale) {
+  return source.getPages(locale).map((page) => ({ slug: page.slugs }));
+}
+
+export function documentMetadata(slugs: string[] | undefined, locale: Locale): Metadata {
+  const page = source.getPage(slugs, locale);
+  if (!page) notFound();
+  return documentPageMetadata(page, {
+    en: source.getPage(page.slugs, 'en'),
+    'zh-Hans': source.getPage(page.slugs, 'zh-Hans'),
+  });
+}
+
+export async function DocumentPage({ slugs, locale }: { slugs?: string[]; locale: Locale }) {
+  const page = source.getPage(slugs, locale);
+  if (!page) notFound();
+  const content = await page.data.load();
+  const Body = content.body;
+  const toc = page.data.hide_table_of_contents ? [] : content.toc.filter((item) => item.depth >= 2 && item.depth <= 3);
+  return (
+    <DocsPage toc={toc} full={page.data.hide_table_of_contents}>
+      {!page.data.hasH1 && !page.data.hide_title && <DocsTitle>{page.data.title}</DocsTitle>}
+      {/* The live DocSearch crawler selects `.theme-doc-markdown.markdown` for page content. */}
+      <DocsBody className="theme-doc-markdown markdown"><Body components={getMDXComponents()} /></DocsBody>
+    </DocsPage>
+  );
+}

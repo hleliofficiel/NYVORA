@@ -1,0 +1,37 @@
+#!/command/with-contenv /bin/sh
+# shellcheck shell=sh
+# Unprivileged supervision tree for per-profile gateways.
+#
+# Gateway slots are created at runtime by the nyvora user (profile
+# create/delete hooks, `nyvora gateway start`, boot reconciliation), so
+# their run/finish/log scripts are nyvora-writable. They therefore must
+# not sit in the root scandir (/run/service), where a root s6-supervise
+# would execute them. Instead this service runs a nested s6-svscan AS
+# NYVORA over its own scandir; every s6-supervise it spawns, and every
+# gateway it supervises, runs as nyvora.
+#
+# The scandir is created nyvora-owned by cont-init.d/02-reconcile-profiles,
+# which also publishes the slots restored from the data volume, before
+# s6-rc starts this service. Keep the path in sync with
+# nyvora.cli/service_manager.py::S6_DYNAMIC_SCANDIR.
+
+scandir=/run/nyvora-service
+
+# Runs as root: resolve commands from system directories only. The gateway
+# tree gets the inherited PATH with the nyvora user's ~/.local/bin back after the venv bin
+# after the drop.
+nyvora_path=":${PATH:-/opt/nyvora/bin:/opt/nyvora/.venv/bin:/usr/local/bin:/usr/bin:/bin}:"
+case "$nyvora_path" in
+    *:/opt/data/.local/bin:*) ;;
+    *:/opt/nyvora/.venv/bin:*)
+        nyvora_path="${nyvora_path%%:/opt/nyvora/.venv/bin:*}:/opt/nyvora/.venv/bin:/opt/data/.local/bin:${nyvora_path#*:/opt/nyvora/.venv/bin:}" ;;
+    *) nyvora_path=":/opt/data/.local/bin$nyvora_path" ;;
+esac
+nyvora_path="${nyvora_path#:}"
+nyvora_path="${nyvora_path%:}"
+PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+# Skip the drop when already non-root (setgroups() lacks CAP_SETGID).
+[ "$(/usr/bin/id -u)" = 0 ] || exec /usr/bin/env PATH="$nyvora_path" /command/s6-svscan "$scandir"
+exec /command/s6-setuidgid nyvora /usr/bin/env PATH="$nyvora_path" /command/s6-svscan "$scandir"

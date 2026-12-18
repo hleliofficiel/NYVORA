@@ -1,0 +1,16 @@
+name: nyvora-terminal
+repo: https://github.com/Adolanium/nyvora-terminal
+sha: 03ccc444797094e00b520bb96aa6b08ddbcd4a1a
+version: "0.0.5"
+image: https://raw.githubusercontent.com/Adolanium/nyvora-terminal/03ccc444797094e00b520bb96aa6b08ddbcd4a1a/assets/catalog-banner.png
+description: Run the NYVORA terminal interface in a NYVORA Desktop workspace tab.
+maintainer: Adolanium
+tier: community
+category: desktop
+docs_url: https://github.com/Adolanium/nyvora-terminal#readme
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []
+subdir: catalog

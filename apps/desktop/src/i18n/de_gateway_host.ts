@@ -1,0 +1,80 @@
+import type { GatewayHostTranslations } from './types_gateway_host'
+
+// Settings → Gateways copy where the connection cannot change, spread into de.ts.
+export const deGatewayHost: GatewayHostTranslations = {
+  unavailableTitle: 'Gateway-Einstellungen nicht verfügbar',
+  unavailableDesc: 'Die Desktop-IPC-Brücke stellt keine Gateway-Einstellungen bereit.',
+  webappHostTitle: 'NYVORA-Host',
+  webappHostDesc:
+    'Die Webapp läuft immer auf dem NYVORA-Host, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der NYVORA-Desktop-App; andere Gateways werden über diesen Host erreicht.',
+  webappOauthPaste: {
+    title: 'Anmeldung abschließen',
+    description:
+      'Wenn der Anmelde-Tab auf einer Adresse endete, die nicht lädt (dieser Browser läuft nicht auf dem Rechner des Gateways), füge diese Adresse hier ein.',
+    placeholder: 'http://127.0.0.1:…/webapp/gateway-connections/oauth/callback?…',
+    finish: 'Abschließen',
+    failed: 'Anmeldung konnte nicht abgeschlossen werden'
+  },
+  webAccess: {
+    title: 'Webzugriff',
+    intro:
+      'Öffne NYVORA auf diesem Computer vom Handy oder einem anderen Computer aus, angemeldet mit deinem NYVORA-Konto. Wer sich anmeldet, kann Befehle auf diesem Computer ausführen.',
+    failed: 'Der Webzugriff konnte nicht geändert werden',
+    running: 'Läuft',
+    stopped: 'Gestoppt',
+    starting: 'Wird gestartet',
+    stopping: 'Wird gestoppt',
+    restartNeeded: 'Neustart nötig',
+    unavailable: 'Nicht verfügbar',
+    notRunningDetail: 'Starte ihn, um NYVORA von einem anderen Gerät aus zu öffnen.',
+    needsNous: 'Melde dich zuerst unter Anbieter bei deinem NYVORA-Konto an.',
+    runningLan: 'Öffne diese Adresse auf einem Gerät im selben Netzwerk.',
+    runningPublic: 'Über deine URL bereitgestellt.',
+    runningLocal:
+      'Nur dieser Computer kann die Web-App öffnen. Stoppe sie und starte sie erneut, um sie von anderen Geräten aus zu öffnen.',
+    pendingOn: 'Gespeichert. Das Gateway stellt die Web-App nach seinem Neustart bereit.',
+    pendingOff: 'Ausgeschaltet, aber das Gateway stellt die Web-App bis zu seinem Neustart weiter bereit.',
+    unavailableDetail: reason => `Das Gateway konnte die Web-App nicht bereitstellen: ${reason}`,
+    restartBusy:
+      'Gespeichert. Ein Chat läuft, deshalb wurde das Gateway nicht neu gestartet. Wähle „Gateway neu starten“, sobald er beendet ist.',
+    restartFailed:
+      'Gespeichert, aber das Gateway konnte nicht neu starten. Wähle „Gateway neu starten“, um es erneut zu versuchen.',
+    restartFailedBecause: reason => `Das Gateway konnte nicht neu starten: ${reason}`,
+    startTimedOut: 'Das Gateway hat die Web-App nicht innerhalb von 90 Sekunden bereitgestellt.',
+    stopTimedOut: 'Das Gateway hat die Bereitstellung der Web-App nicht innerhalb von 90 Sekunden beendet.',
+    startStages: {
+      preparing: 'Die Web-App wird vorbereitet. Das Erstellen kann einige Minuten dauern.',
+      building: 'Die Web-App wird erstellt. Das kann einige Minuten dauern.',
+      registering: 'Die Nous-Anmeldung wird für diese Adresse eingerichtet.',
+      restarting: 'Das Gateway wird neu gestartet, um die Web-App bereitzustellen.'
+    },
+    startElapsed: time => `Verstrichene Zeit: ${time}`,
+    start: 'Starten',
+    stop: 'Stoppen',
+    restartGateway: 'Gateway neu starten',
+    modeLan: 'Dieses Netzwerk',
+    modeLanDetail: url => `Geräte in deinem WLAN öffnen ${url}. Nur in einem vertrauenswürdigen Netzwerk verwenden.`,
+    lanUnencrypted:
+      'Die Verbindung ist nicht verschlüsselt: Andere in diesem Netzwerk könnten mitlesen, was du sendest und empfängst.',
+    noLan: 'Dieser Computer hat keine Netzwerkadresse, die andere Geräte erreichen können.',
+    modePublic: 'Eigene URL',
+    modePublicDetail: port =>
+      `Eine HTTPS-Adresse, die du bereits betreibst, etwa Tailscale Serve oder ein Tunnel, die an http://127.0.0.1:${port} weiterleitet.`,
+    multiAccount: providers =>
+      `Die Anmeldung über ${providers} kann mehr als ein Konto zulassen. Wer sich anmeldet, handelt als du, mit denselben Chats, demselben Gedächtnis, demselben Agenten und demselben Terminal. Gib jeder Person ein eigenes Profil oder eine eigene NYVORA-Instanz.`,
+    multiAccountDocs: 'Ein Besitzer pro NYVORA'
+  },
+  userDevice: {
+    section: 'Dein Computer',
+    title: 'Ausführung auf diesem Computer',
+    description:
+      'Dieser Agent läuft auf einem anderen Rechner und darf Befehle ausführen, Dateien lesen und bearbeiten und Apps auf diesem Computer nutzen. Jeder Agent hat seine eigene Einstellung. Die Befehlsfreigaben von NYVORA gelten weiterhin.',
+    modes: { off: 'Aus', ask: 'Jedes Mal fragen', always: 'Immer erlauben' },
+    status: (os, shell) => `${os} · ${shell}`,
+    noGitBash:
+      'Zum Ausführen von Befehlen wird Git for Windows benötigt. Installiere es von git-scm.com und starte NYVORA neu.',
+    computerUseOn: 'Computersteuerung ist verfügbar.',
+    computerUseOff: 'Computersteuerung ist auf diesem Computer nicht installiert.',
+    failed: 'Einstellung konnte nicht geändert werden'
+  }
+}
