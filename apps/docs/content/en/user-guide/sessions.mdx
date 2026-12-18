@@ -353,6 +353,10 @@ The `/title` command works in all gateway platforms (Telegram, Discord, Slack, W
 - `/title My Research` — set the session title
 - `/title` — show the current title
 
+## Pinning a Messaging Conversation
+
+Use `/pin` in a messaging chat to mark its current conversation as one to keep. Pinned sessions are exempt from automatic archiving and remain visible in session listings. Use `/unpin` to remove that keep flag. These commands act on the current messaging conversation; the CLI equivalent accepts a session ID with `nyvora sessions pin <session-id>` or `nyvora sessions unpin <session-id>`.
+
 ## Session Management Commands
 
 NYVORA provides a full set of session management commands via `nyvora sessions`:

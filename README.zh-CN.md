@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="apps/docs/content/en/index.mdx"><img src="https://img.shields.io/badge/Docs-local-FFD700?style=for-the-badge" alt="Documentation"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge" alt="License: Proprietary"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Lang-English-lightgrey?style=for-the-badge" alt="English"></a>
   <a href="README.ur-pk.md"><img src="https://img.shields.io/badge/Lang-اردو-green?style=for-the-badge" alt="اردو"></a>
 </p>
@@ -154,6 +154,6 @@ PM 引导、Python 3.14 测试环境和规范验证命令见
 
 ## 许可证
 
-Propietaria — 详见 [LICENSE](LICENSE)。
+MIT 许可证 — 详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。上游 Hermes Agent 的版权与许可声明，以及各第三方组件的许可证和版权声明，均予以保留。
 
 由 NYVORA 构建。

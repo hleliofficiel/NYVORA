@@ -1,5 +1,5 @@
-"""Gateway slash commands that rotate, switch, fork or rewrite the session transcript:
-/new, /resume, /branch, /title, /save, /undo, /retry, /topic, /compress.
+"""Gateway slash commands that manage or rewrite the current session:
+/new, /resume, /branch, /title, /pin, /unpin, /save, /undo, /retry, /topic, /compress.
 Split out of ``gateway/slash_commands.py``; bound onto ``GatewayRunner`` through
 ``GatewaySlashCommandsMixin``.  Origin internals are imported lazily inside the bodies to avoid
 the import cycle."""
@@ -1141,11 +1141,14 @@ class GatewaySessionCommandsMixin:
         # can prove it belongs to the caller's chat/thread (IDOR scoping).
         if await store.aio.sessions.get_title(session_id) is None:
             with contextlib.suppress(Exception):  # may already exist
+                from gateway.session_identity import transport_profile_of
                 await store.aio.sessions.create(NewSession(
                     session_id=session_id,
                     source=source.platform.value if source.platform else "unknown",
                     user_id=source.user_id, chat_id=source.chat_id, chat_type=source.chat_type,
-                    thread_id=source.thread_id))
+                    thread_id=source.thread_id, session_key=session_entry.session_key,
+                    origin=source.to_dict(), profile_name=source.profile,
+                    transport_profile=transport_profile_of(source)))
         title_arg = event.get_command_args().strip()
         if not title_arg:
             title = await store.aio.sessions.get_title(session_id)
@@ -1156,6 +1159,7 @@ class GatewaySessionCommandsMixin:
             sanitized = sanitize_title(title_arg)
         except ValueError as e:
             return t("gateway.shared.warn_passthrough", error=e)
+
         if not sanitized:
             return t("gateway.title.empty_after_clean")
         try:
@@ -1169,6 +1173,51 @@ class GatewaySessionCommandsMixin:
         except Exception:
             logger.debug("Failed to rename Telegram topic from /title", exc_info=True)
         return t("gateway.title.set_to", title=sanitized)
+
+    async def _handle_pin_command(self, event: MessageEvent) -> str:
+        """Keep the current messaging conversation from automatic archiving."""
+        return await self._set_current_session_pinned(event, pinned=True)
+
+    async def _handle_unpin_command(self, event: MessageEvent) -> str:
+        """Remove the automatic-archive exemption from the current conversation."""
+        return await self._set_current_session_pinned(event, pinned=False)
+
+    async def _set_current_session_pinned(self, event: MessageEvent, *, pinned: bool) -> str:
+        source = event.source
+        session_entry = await self.async_session_store.get_or_create_session(source)
+        session_id = session_entry.session_id
+        if (store := self.persistence) is None:
+            return self._session_db_unavailable_reply()
+
+        from persistence.conversation.sessions import NewSession
+
+        # A slash command can be the first activity in a new chat; persist its origin before pinning
+        # so its ownership survives restarts and the normal message lifecycle.
+        if await store.aio.sessions.get_title(session_id) is None:
+            with contextlib.suppress(Exception):
+                from gateway.session_identity import transport_profile_of
+                await store.aio.sessions.create(NewSession(
+                    session_id=session_id,
+                    source=source.platform.value if source.platform else "unknown",
+                    user_id=source.user_id,
+                    chat_id=source.chat_id,
+                    chat_type=source.chat_type,
+                    thread_id=source.thread_id,
+                    session_key=session_entry.session_key,
+                    origin=source.to_dict(),
+                    profile_name=source.profile,
+                    transport_profile=transport_profile_of(source),
+                ))
+
+        try:
+            changed = await store.aio.sessions.set_pinned(session_id, pinned)
+        except Exception:
+            logger.warning("Session pin update failed", exc_info=True)
+            return "Could not update this conversation's pin. Try again later."
+        if not changed:
+            return "This conversation is not available in the session store."
+        return "Pinned this conversation; it will be kept out of automatic archiving." if pinned else \
+            "Unpinned this conversation; automatic archiving can apply again."
 
     # -------------------------------------------------------------- /resume
 

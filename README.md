@@ -8,9 +8,9 @@
 
 NYVORA is a local-first personal intelligence assistant. It runs conversations, tools, memory, skills, scheduled routines, and messaging gateways under one identity and one data home (`NYVORA_HOME`, default `~/.nyvora`). Knowledge lives in your files and local stores — not inside a single chat or behind a hosted account you did not configure.
 
-![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11--3.14-blue?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11--3.14-blue?style=flat-square)
 
-> **Licensing:** NYVORA's own work is proprietary (full license to be published before public release). See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Third-party components keep their own licenses. No hosted service, account, or download endpoint is enabled by default.
+> **Licensing:** NYVORA Agent is an independent product. The repository's MIT license retains the upstream Hermes Agent copyright and permission notice; bundled third-party components retain their own licenses and notices. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). No hosted service, account, or download endpoint is enabled by default.
 
 ## Highlights
 
@@ -136,4 +136,4 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full development setup.
 
 ## License
 
-Proprietary license (to be published before public release) — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Forks/redistributions must use their own third-party OAuth clients; upstream credentials are not included or reusable.
+MIT License — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Forks/redistributions must use their own third-party OAuth clients; upstream credentials are not included or reusable.

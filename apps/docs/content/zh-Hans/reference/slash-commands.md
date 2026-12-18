@@ -215,6 +215,8 @@ nyvora config set model.aliases.grok x-ai/grok-4
 | `/topic [off\|help\|session-id]` | **仅限 Telegram DM。** 管理用户自主的多会话话题模式。`/topic` 启用或显示状态；`/topic off` 禁用并清除绑定；`/topic help` 显示用法；在话题中执行 `/topic <session-id>` 可恢复之前的会话。见 [多会话 DM 模式](../user-guide/messaging/telegram.md#multi-session-dm-mode-topic)。 |
 | `/save <json\|md\|html> [文件名] [redact]` | 将当前会话导出为 JSON、Markdown 或 HTML，并作为文档发送到聊天中。直接输入 `/save` 显示用法；`redact` 会先清除密钥等敏感信息。 |
 | `/title [name]` | 设置或显示会话标题。 |
+| `/pin` | 仅限消息 gateway：保护当前对话，避免自动归档，并将其保留在会话列表中。 |
+| `/unpin` | 移除保护标记，使自动归档可以再次处理该对话。 |
 | `/resume [name]` | 恢复之前命名的会话。 |
 | `/usage` | 显示 token 用量、估算费用明细（输入/输出）、上下文窗口状态、会话时长，以及——当活动提供商支持时——从提供商 API 实时拉取的**账户限额**部分，包含剩余配额/积分。 |
 | `/credits` | 显示你的 NYVORA 积分余额，以及会在浏览器中打开 portal 计费页的充值链接。 |

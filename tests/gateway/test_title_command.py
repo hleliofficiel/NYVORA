@@ -121,6 +121,42 @@ class TestHandleTitleCommand:
         runner._schedule_telegram_topic_title_rename.assert_not_called()
         db.close()
 
+
+class TestHandleSessionPinCommands:
+    """Gateway pin commands persist the current chat's keep flag."""
+
+    @pytest.mark.asyncio
+    async def test_pin_creates_and_pins_a_new_messaging_session(self, tmp_path):
+        from persistence_assembly import open_persistence, profile_scope
+
+        db = open_persistence(profile_scope(home=tmp_path))
+        runner = _make_runner(session_db=db)
+
+        result = await runner._handle_pin_command(_make_event(text="/pin"))
+
+        assert "Pinned this conversation" in result
+        session = db.sessions.get("test_session_123")
+        assert session is not None and session.pinned is True
+        assert session.session_key == "telegram:12345:67890"
+        assert session.origin["platform"] == "telegram"
+        assert session.origin["chat_id"] == "67890"
+        db.close()
+
+    @pytest.mark.asyncio
+    async def test_unpin_clears_the_existing_keep_flag(self, tmp_path):
+        from persistence_assembly import open_persistence, profile_scope
+
+        db = open_persistence(profile_scope(home=tmp_path))
+        seed_session(db, "test_session_123", "telegram", pinned=True)
+        runner = _make_runner(session_db=db)
+
+        result = await runner._handle_unpin_command(_make_event(text="/unpin"))
+
+        assert "Unpinned this conversation" in result
+        session = db.sessions.get("test_session_123")
+        assert session is not None and session.pinned is False
+        db.close()
+
 # ---------------------------------------------------------------------------
 # /title in help and known_commands
 # ---------------------------------------------------------------------------

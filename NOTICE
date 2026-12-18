@@ -5,8 +5,8 @@ NYVORA is an independent product built on the Hermes Agent foundation.
 
 Upstream foundation
 -------------------
-NYVORA AGENT
-Copyright (c) 2025 NYVORA AGENT
+Hermes Agent
+Copyright (c) 2025 Nous Research
 License: MIT (see the LICENSE file in this repository)
 
 This product retains the upstream copyright and permission notices in
@@ -17,12 +17,12 @@ NYVORA launches are NYVORA (see .nyvora/decisions/ADR-0002.md).
 
 Third-party credentials notice (upstream)
 -----------------------------------------
-Open-source forks and redistributions of NYVORA AGENT need their own
-Google Cloud OAuth client and must not NYVORA AGENT Google
+Open-source forks and redistributions of Hermes Agent need their own
+Google Cloud OAuth client and must not reuse Nous Research's Google
 Cloud OAuth Client ID. A fork's or redistribution's own OAuth client
 will not get Connect with Gemini access unless it is approved by
 Google. The MIT License applies to the software source code and does
-not grant permission to NYVORA AGENT registered client
+not grant permission to reuse Nous Research's registered client
 credentials. See LICENSE for the full upstream notice.
 
 No upstream credentials, tokens, or private user data are included in
@@ -31,21 +31,24 @@ release staging rules.
 
 --- NYVORA and bundled third-party notices ---
 
-NYVORA
-Copyright 2026 NYVORA
+NYVORA Agent
+Copyright (c) 2026 NYVORA Agent
 
-NYVORA — Proprietary License (to be published before public release). All rights reserved. See LICENSE.
+NYVORA Agent's original contributions are also offered under the MIT License
+in LICENSE. The copyright attribution identifies the NYVORA Agent project;
+MIT grants the permissions stated in LICENSE subject to its conditions.
 
-If a feature requires its own OAuth client credentials (for example a Google Cloud OAuth client), configure your own credentials for that feature; no third-party client credentials are included in this repository.
+If a feature requires its own OAuth client credentials (for example, a
+Google Cloud OAuth client), configure credentials owned by NYVORA Agent for
+that feature; no third-party client credentials are included in this repository.
 
 
 Third-party components
 ----------------------
-This product includes third-party components under their own licenses
-(including MIT, BSD, Apache-2.0, MPL-2.0, LGPL, EPL, PSF and OFL font
-licenses). Their license texts and copyright notices are preserved in
-this repository (per-package LICENSE/NOTICE files, lockfiles, and
-'OFL.txt' font texts) and remain in effect for those components.
+This product includes third-party components under their own licenses.
+Their license texts and copyright notices are preserved in this repository
+(per-package LICENSE/NOTICE files, lockfiles, and OFL font texts) and remain
+in effect for those components.
 
 Acknowledgments
 ---------------
@@ -53,5 +56,6 @@ NYVORA thanks every contributor whose work, code, and guidance helped
 create and improve this software. Their contributions are valued and
 appreciated, and their respective license notices are preserved above.
 
-Third-party licenses are not changed by the NYVORA proprietary license,
-which applies only to NYVORA's own original work.
+Third-party components retain their own licenses, copyright notices and
+distribution terms. The upstream notice in LICENSE applies to the Hermes Agent
+foundation and does not replace those component-specific notices.

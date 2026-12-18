@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="apps/docs/content/en/index.mdx"><img src="https://img.shields.io/badge/Docs-local-FFD700?style=for-the-badge" alt="Documentation"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge" alt="License: Proprietary"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Lang-English-lightgrey?style=for-the-badge" alt="English"></a>
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/Lang-中文-red?style=for-the-badge" alt="中文"></a>
 </p>
@@ -174,7 +174,7 @@ PM اور Python 3.14 کے ٹیسٹ ماحول اور تصدیقی کمانڈز 
 
 ## لائسنس (License)
 
-Propietaria — تفصیلات کے لیے [LICENSE](LICENSE) دیکھیں۔
+MIT لائسنس — تفصیلات کے لیے [LICENSE](LICENSE) اور [NOTICE](NOTICE) دیکھیں۔ Hermes Agent کے اپ اسٹریم کاپی رائٹ اور لائسنس نوٹس، نیز تیسرے فریق کے اجزا کے لائسنس اور نوٹس برقرار رہتے ہیں۔
 
 NYVORA کی جانب سے تیار کردہ۔
 
