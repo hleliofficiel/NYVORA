@@ -5,8 +5,8 @@ NYVORA is an independent product built on the Hermes Agent foundation.
 
 Upstream foundation
 -------------------
-Hermes Agent
-Copyright (c) 2025 Nous Research
+NYVORA AGENT
+Copyright (c) 2025 NYVORA AGENT
 License: MIT (see the LICENSE file in this repository)
 
 This product retains the upstream copyright and permission notices in
@@ -17,12 +17,12 @@ NYVORA launches are NYVORA (see .nyvora/decisions/ADR-0002.md).
 
 Third-party credentials notice (upstream)
 -----------------------------------------
-Open-source forks and redistributions of Hermes Agent need their own
-Google Cloud OAuth client and must not reuse Nous Research's Google
+Open-source forks and redistributions of NYVORA AGENT need their own
+Google Cloud OAuth client and must not NYVORA AGENT Google
 Cloud OAuth Client ID. A fork's or redistribution's own OAuth client
 will not get Connect with Gemini access unless it is approved by
 Google. The MIT License applies to the software source code and does
-not grant permission to reuse Nous Research's registered client
+not grant permission to NYVORA AGENT registered client
 credentials. See LICENSE for the full upstream notice.
 
 No upstream credentials, tokens, or private user data are included in
