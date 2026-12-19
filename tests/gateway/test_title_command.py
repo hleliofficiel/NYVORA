@@ -143,6 +143,25 @@ class TestHandleSessionPinCommands:
         db.close()
 
     @pytest.mark.asyncio
+    async def test_pin_backfills_route_identity_on_an_existing_titled_session(self, tmp_path):
+        from persistence_assembly import open_persistence, profile_scope
+
+        db = open_persistence(profile_scope(home=tmp_path))
+        seed_session(db, "test_session_123", "telegram", title="Legacy title")
+        runner = _make_runner(session_db=db)
+
+        result = await runner._handle_pin_command(_make_event(text="/pin"))
+
+        assert "Pinned this conversation" in result
+        session = db.sessions.get("test_session_123")
+        assert session is not None and session.pinned is True
+        assert session.session_key == "telegram:12345:67890"
+        assert session.origin["platform"] == "telegram"
+        assert session.origin["chat_id"] == "67890"
+        assert db.sessions.get_title("test_session_123") == "Legacy title"
+        db.close()
+
+    @pytest.mark.asyncio
     async def test_unpin_clears_the_existing_keep_flag(self, tmp_path):
         from persistence_assembly import open_persistence, profile_scope
 
