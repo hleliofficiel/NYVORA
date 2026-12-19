@@ -1201,7 +1201,7 @@ class GatewayBusySessionMixin:
         "topic", "whoami", "platforms", "stop", "reasoning", "memory", "skills", "fast",
         "approvals", "model", "personality", "suggestions", "save", "retry",
         "sethome", "compress", "usage", "billing", "insights", "reload",
-        "bundles", "debug", "title", "resume", "branch", "rollback", "diff", "goal",
+        "bundles", "debug", "title", "pin", "unpin", "resume", "branch", "rollback", "diff", "goal",
         "loop", "refine", "review", "voice", "curator",
     )
 

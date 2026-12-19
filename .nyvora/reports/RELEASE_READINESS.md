@@ -66,12 +66,15 @@ pass); Phase-0 raw slice 187F/2718P remains unclassified.
 
 ## License / attribution / compatibility
 
-- `LICENSE`: MIT © 2025 NYVORA, unchanged, including the
-  third-party Google OAuth fork notice (NYVORA must use its own OAuth
-  client; upstream Client ID must not be reused).
-- `NOTICE` (new): upstream foundation credit + OAuth notice summary.
-- `pyproject.toml`: `license-files = ["LICENSE"]`, authors still
-  NYVORA (accurate for the foundation), description now NYVORA.
+- `LICENSE`: MIT © 2025 Nous Research for the Hermes Agent foundation,
+  including the upstream Google OAuth fork notice. Do not remove the
+  upstream copyright or permission notice from distributions containing
+  substantial upstream code.
+- `NOTICE`: distinguishes NYVORA Agent identity and its original MIT-
+  licensed contributions from the upstream foundation and bundled
+  third-party components; component licenses and notices remain applicable.
+- `pyproject.toml`: license metadata is MIT and `license-files` includes
+  `LICENSE`; package metadata identifies NYVORA Agent.
 - Compatibility kept deliberately: `nyvora` command, `NYVORA_HOME`,
   `NYVORA_*` envs, `nyvora-agent` distribution name — updater, plugins,
   MCP, Modal depend on them. NYVORA identity is layered via the launch

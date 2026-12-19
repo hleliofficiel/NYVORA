@@ -13,9 +13,9 @@ readme = "README.md"
 # Shortly after they do, we update to our latest python.
 # See tests/compat/README.md for the updater contract this keeps.
 requires-python = ">=3.11,<3.15"
-authors = [{ name = "NYVORA" }]
-license = "LicenseRef-Proprietary"
-license-files = ["LICENSE"]
+authors = [{ name = "NYVORA Agent" }]
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
 dependencies = [
   # Core — every direct dep is exact-pinned to ==X.Y.Z (no ranges).
   # Rationale: ranges allow PyPI to ship a fresh version of a transitive
