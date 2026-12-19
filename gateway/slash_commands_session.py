@@ -1191,23 +1191,23 @@ class GatewaySessionCommandsMixin:
 
         from persistence.conversation.sessions import NewSession
 
-        # A slash command can be the first activity in a new chat; persist its origin before pinning
-        # so its ownership survives restarts and the normal message lifecycle.
-        if await store.aio.sessions.get_title(session_id) is None:
-            with contextlib.suppress(Exception):
-                from gateway.session_identity import transport_profile_of
-                await store.aio.sessions.create(NewSession(
-                    session_id=session_id,
-                    source=source.platform.value if source.platform else "unknown",
-                    user_id=source.user_id,
-                    chat_id=source.chat_id,
-                    chat_type=source.chat_type,
-                    thread_id=source.thread_id,
-                    session_key=session_entry.session_key,
-                    origin=source.to_dict(),
-                    profile_name=source.profile,
-                    transport_profile=transport_profile_of(source),
-                ))
+        # Upsert the route identity before pinning. This creates a row when /pin is the first
+        # activity and fills missing fields on older rows created by /title before route identity
+        # was persisted. The session store keeps any identity fields already recorded.
+        with contextlib.suppress(Exception):
+            from gateway.session_identity import transport_profile_of
+            await store.aio.sessions.create(NewSession(
+                session_id=session_id,
+                source=source.platform.value if source.platform else "unknown",
+                user_id=source.user_id,
+                chat_id=source.chat_id,
+                chat_type=source.chat_type,
+                thread_id=source.thread_id,
+                session_key=session_entry.session_key,
+                origin=source.to_dict(),
+                profile_name=source.profile,
+                transport_profile=transport_profile_of(source),
+            ))
 
         try:
             changed = await store.aio.sessions.set_pinned(session_id, pinned)
