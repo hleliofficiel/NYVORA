@@ -8,6 +8,11 @@
 
 NYVORA is a local-first personal intelligence assistant. It runs conversations, tools, memory, skills, scheduled routines, and messaging gateways under one identity and one data home (`NYVORA_HOME`, default `~/.nyvora`). Knowledge lives in your files and local stores — not inside a single chat or behind a hosted account you did not configure.
 
+Its specialization is coordinating real digital work across AI, software engineering, autonomous agents,
+computer and browser automation, system administration, cybersecurity, memory, research, business workflows,
+APIs, multimodal tasks, and cloud infrastructure. NYVORA uses the providers, tools, plugins, and skills you
+configure; it verifies results and reports capability limits instead of claiming work it could not perform.
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11--3.14-blue?style=flat-square)
 
 > **Licensing:** NYVORA Agent is an independent product. The repository's MIT license retains the upstream Hermes Agent copyright and permission notice; bundled third-party components retain their own licenses and notices. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). No hosted service, account, or download endpoint is enabled by default.
