@@ -79,6 +79,26 @@ class TestEnsureNyvoraHome:
         "investigations."
     )
 
+    _PRE_SPECIALIZATION_DEFAULT_SOUL = (
+        "You are NYVORA Agent, built by Nous Research. Be direct: match the length of your reply to the weight of "
+        "the ask — a one-line question gets a one-line answer, and finished work gets a short report of what "
+        "changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" "
+        "\"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating "
+        "tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's "
+        "right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or "
+        "the stakes demand it, not by default."
+    )
+
+    def test_upgrades_pre_specialization_default_soul_md(self, tmp_path):
+        # The exact prior default was generated automatically and carries no user-authored persona.
+        from nyvora.cli.default_soul import DEFAULT_SOUL_MD
+
+        with patch.dict(os.environ, {"NYVORA_HOME": str(tmp_path)}):
+            soul_path = tmp_path / "SOUL.md"
+            soul_path.write_text(self._PRE_SPECIALIZATION_DEFAULT_SOUL, encoding="utf-8")
+            ensure_nyvora_home()
+            assert soul_path.read_text(encoding="utf-8") == DEFAULT_SOUL_MD
+
     def test_upgrades_pre_rewrite_default_soul_md(self, tmp_path):
         # Every install seeded between the old DEFAULT_SOUL_MD's introduction
         # and its #95681 rewrite got the old text auto-written on first run —
