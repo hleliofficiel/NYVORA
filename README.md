@@ -8,7 +8,12 @@
 
 NYVORA is a local-first personal intelligence assistant. It runs conversations, tools, memory, skills, scheduled routines, and messaging gateways under one identity and one data home (`NYVORA_HOME`, default `~/.nyvora`). Knowledge lives in your files and local stores — not inside a single chat or behind a hosted account you did not configure.
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11--3.14-blue?style=flat-square)
+Its specialization is coordinating real digital work across AI, software engineering, autonomous agents,
+computer and browser automation, system administration, cybersecurity, memory, research, business workflows,
+APIs, multimodal tasks, and cloud infrastructure. NYVORA uses the providers, tools, plugins, and skills you
+configure; it verifies results and reports capability limits instead of claiming work it could not perform.
+
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11--3.14-blue?style=flat-square)
 
 > **Licensing:** NYVORA AGENT's own work is licensed under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Third-party components keep their own licenses. No hosted service, account, or download endpoint is enabled by default.
 
