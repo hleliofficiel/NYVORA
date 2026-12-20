@@ -22,13 +22,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NousResearch/NYVORA-Agent.git"
+    "url": "git+https://github.com/hleliofficiel/NYVORA-AGENT.git"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/NousResearch/NYVORA-Agent/issues"
+    "url": "https://github.com/hleliofficiel/NYVORA-AGENT/issues"
   },
-  "homepage": "https://github.com/NousResearch/NYVORA-Agent#readme",
+  "homepage": "https://github.com/hleliofficiel/NYVORA-AGENT#readme",
   "devDependencies": {
     "eslint-plugin-perfectionist": "5.12.1",
     "eslint-plugin-unused-imports": "4.4.1",

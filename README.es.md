@@ -8,7 +8,7 @@
 </p>
 <p align="center">
   <a href="apps/docs/content/en/index.mdx"><img src="https://img.shields.io/badge/Docs-local-FFD700?style=for-the-badge" alt="Documentación"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-Propietaria-red?style=for-the-badge" alt="Licencia: Propietaria"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-Apache--2.0-green?style=for-the-badge" alt="Licencia: Apache-2.0"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Lang-English-blue?style=for-the-badge" alt="English"></a>
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/Lang-中文-red?style=for-the-badge" alt="中文"></a>
   <a href="README.ur-pk.md"><img src="https://img.shields.io/badge/Lang-اردو-green?style=for-the-badge" alt="اردو"></a>
@@ -159,6 +159,4 @@ de verificación están en [Development Setup](CONTRIBUTING.md#development-setup
 
 ## Licencia
 
-Licencia propietaria (por publicar antes del lanzamiento público) — ver [LICENSE](LICENSE).
-
-Creado por NYVORA.
+El trabajo propio de NYVORA AGENT está bajo la Licencia Apache, Versión 2.0 — ver [LICENSE](LICENSE) y [NOTICE](NOTICE). Los componentes de terceros conservan sus propias licencias.

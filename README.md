@@ -15,7 +15,7 @@ configure; it verifies results and reports capability limits instead of claiming
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11--3.14-blue?style=flat-square)
 
-> **Licensing:** NYVORA Agent is an independent product. The repository's MIT license retains the upstream Hermes Agent copyright and permission notice; bundled third-party components retain their own licenses and notices. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). No hosted service, account, or download endpoint is enabled by default.
+> **Licensing:** NYVORA AGENT's own work is licensed under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Third-party components keep their own licenses. No hosted service, account, or download endpoint is enabled by default.
 
 ## Highlights
 
@@ -141,4 +141,4 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full development setup.
 
 ## License
 
-MIT License — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Forks/redistributions must use their own third-party OAuth clients; upstream credentials are not included or reusable.
+NYVORA AGENT's own work is licensed under the Apache License, Version 2.0 — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Third-party components keep their own licenses. Forks/redistributions must use their own third-party OAuth clients; upstream credentials are not included or reusable.

@@ -14,7 +14,7 @@ readme = "README.md"
 # See tests/compat/README.md for the updater contract this keeps.
 requires-python = ">=3.11,<3.15"
 authors = [{ name = "NYVORA Agent" }]
-license = "MIT"
+license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = [
   # Core — every direct dep is exact-pinned to ==X.Y.Z (no ranges).
