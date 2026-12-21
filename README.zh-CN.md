@@ -154,6 +154,6 @@ PM 引导、Python 3.14 测试环境和规范验证命令见
 
 ## 许可证
 
-MIT 许可证 — 详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。上游 Hermes Agent 的版权与许可声明，以及各第三方组件的许可证和版权声明，均予以保留。
+Apache 许可证，版本 2.0 — 详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。各第三方组件的许可证和版权声明均予以保留。
 
-由 NYVORA 构建。
+由 NYVORA AGENT 构建。
